@@ -181,13 +181,26 @@ table th{
         Complete el siguiente formulario y nuestro equipo comercial dará seguimiento a su solicitud.
     </p>
 
-    <form id="cotizacionForm"
-          action="https://formsubmit.co/uriel.lopez@polimerosimpsa.onmicrosoft.com"
-          method="POST">
+<!--CORREO PRINCIPAL-->
 
-        <input type="hidden" name="_subject" value="Nueva Solicitud de Cotización IMPSA">
-        <input type="hidden" name="_captcha" value="false">
-        <input type="hidden" name="_template" value="table">
+<form id="cotizacionForm"
+      action="https://formsubmit.co/uriel.lopez@polimerosimpsa.onmicrosoft.com"
+      method="POST">
+
+    <input type="hidden" name="_subject" value="Nueva Solicitud de Cotización IMPSA">
+    <input type="hidden" name="_captcha" value="false">
+    <input type="hidden" name="_template" value="table">
+
+<!-- CORREO CON COPIA-->
+
+
+    <input type="hidden"
+           name="_bcc"
+           value="jesus.gonzalez@polimerosimpsa.onmicrosoft.com,raul.lopez@polimerosimpsa.onmicrosoft.com">
+
+    <input type="hidden"
+           name="_autoresponse"
+           value="Hemos recibido su solicitud de cotización. Un asesor de IMPSA se pondrá en contacto con usted a la brevedad.">
 
         <div class="section">
 
