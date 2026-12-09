@@ -328,8 +328,12 @@ table th{
 
         <div class="actions">
 
-            <button type="submit" class="btn">
-                ENVIAR SOLICITUD
+          
+
+            <button type="submit"
+                    class="btn"
+                    id="btnEnviar">
+               ENVIAR SOLICITUD
             </button>
 
         </div>
@@ -398,6 +402,10 @@ document.getElementById("cotizacionForm")
         return;
     }
 
+document.getElementById("btnEnviar").innerHTML =
+"⏳ ENVIANDO SOLICITUD...";
+
+document.getElementById("btnEnviar").disabled = true;
     let productos = "";
 
     document.querySelectorAll(
