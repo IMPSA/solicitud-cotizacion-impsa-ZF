@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IMPSA® | Solicitud de Cotización</title>
+
+<style>
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:#f5f6fa;
+    padding:20px;
+}
+
+.container{
+    max-width:900px;
+    margin:auto;
+    background:white;
+    padding:30px;
+    border-radius:12px;
+    box-shadow:0 0 15px rgba(0,0,0,.12);
+}
+
+.header{
+    background:#1e3a8a;
+    color:white;
+    text-align:center;
+    padding:25px;
+    border-radius:10px;
+    margin-bottom:30px;
+}
+
+.logo{
+    font-size:48px;
+    font-weight:900;
+    letter-spacing:4px;
+}
+
+.logo sup{
+    font-size:10px;
+}
+
+.slogan{
+    margin-top:8px;
+    font-size:13px;
+    letter-spacing:2px;
+}
+
+h1{
+    color:#1e3a8a;
+    margin-bottom:10px;
+}
+
+p{
+    margin-bottom:25px;
+}
+
+.section{
+    margin-bottom:30px;
+}
+
+.section h2{
+    color:#1e3a8a;
+    margin-bottom:15px;
+    padding-bottom:5px;
+    border-bottom:2px solid #e5e7eb;
+}
+
+label{
+    display:block;
+    margin-bottom:5px;
+    font-weight:bold;
+}
+
+input,
+select,
+textarea{
+    width:100%;
+    padding:10px;
+    margin-bottom:15px;
+    border:1px solid #d1d5db;
+    border-radius:6px;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-bottom:15px;
+}
+
+table th,
+table td{
+    border:1px solid #ddd;
+    padding:7px;
+}
+
+table th{
+    background:#1e3a8a;
+    color:white;
+    font-size:10px;
+}
+
+.btn{
+    background:#2563eb;
+    color:white;
+    border:none;
+    padding:12px 20px;
+    border-radius:6px;
+    cursor:pointer;
+    font-size:15px;
+}
+
+.btn:hover{
+    background:#1d4ed8;
+}
+
+.btn-danger{
+    background:#dc2626;
+}
+
+.actions{
+    display:flex;
+    gap:10px;
+}
+
+.radio-group{
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.radio-group label{
+    font-weight:normal;
+}
+
+.checkbox-label{
+    display:flex;
+    align-items:flex-start;
+    gap:10px;
+    line-height:1.5;
+    font-weight:normal;
+}
+
+.checkbox-label input{
+    width:auto;
+    margin-top:3px;
+}
+
+.aviso{
+    font-size:12px;
+    color:#666;
+    margin-top:5px;
+    margin-left:28px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <div class="logo">
+            IMPSA<sup>®</sup>
+        </div>
+
+        <div class="slogan">
+            INGENIERIA Y MANUFACTURA EN POLIMEROS
+        </div>
+    </div>
+
+    <h1>Solicitud de Cotización</h1>
+
+    <p>
+        Complete el siguiente formulario y nuestro equipo comercial dará seguimiento a su solicitud.
+    </p>
+
+
+
+<form id="cotizacionForm"
+      action="https://formsubmit.co/uriel.lopez@polimerosimpsa.onmicrosoft.com"
+      method="POST">
+
+    <input type="hidden" name="_subject" value="Nueva Solicitud de Cotización IMPSA">
+    <input type="hidden" name="_captcha" value="false">
+    <input type="hidden" name="_template" value="table">
+
+
+
+    <input type="hidden"
+           name="_cc"
+           value="jesus.gonzalez@polimerosimpsa.onmicrosoft.com,raul.lopez@polimerosimpsa.onmicrosoft.com">
+
+    <input type="hidden"
+           name="_autoresponse"
+           value="Hemos recibido su solicitud de cotización. Un asesor de IMPSA se pondrá en contacto con usted a la brevedad.">
+
+        <div class="section">
+
+            <h2>Datos del Cliente</h2>
+
+            <label>Empresa</label>
+            <input type="text" id="empresa" name="Empresa" required>
+
+            <label>Nombre del Contacto</label>
+            <input type="text" id="contacto" name="Contacto" required>
+
+            <label>Correo Electrónico</label>
+            <input type="email" id="correo" name="Correo" required>
+
+            <label>Teléfono / WhatsApp</label>
+            <input type="text" id="telefono" name="Telefono" required>
+
+            <label>Ciudad</label>
+            <input type="text" id="ciudad" name="Ciudad">
+
+        </div>
+
+        <div class="section">
+
+            <h2>Productos Solicitados</h2>
+
+            <table id="tablaProductos">
+
+                <thead>
+                    <tr>
+                        <th>Código</th>
+                        <th>Cantidad</th>
+                        <th>Comentario</th>
+                        <th>Acción</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr>
+
+                        <td>
+                            <input type="text" class="codigo" required>
+                        </td>
+
+                        <td>
+                            <input type="number" class="cantidad" min="1" required>
+                        </td>
+
+                        <td>
+                            <input type="text" class="comentario">
+                        </td>
+
+                        <td>
+                            <button type="button"
+                                    class="btn btn-danger"
+                                    onclick="eliminarFila(this)">
+                                X
+                            </button>
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+            <button type="button"
+                    class="btn"
+                    onclick="agregarProducto()">
+                + Agregar Producto
+            </button>
+
+        </div>
+
+        <div class="section">
+
+            <h2>Prioridad</h2>
+
+            <div class="radio-group">
+
+                <label>
+                    <input type="radio"
+                           name="Prioridad"
+                           value="Normal"
+                           checked>
+                    Normal
+                </label>
+
+                <label>
+                    <input type="radio"
+                           name="Prioridad"
+                           value="Urgente">
+                    Urgente
+                </label>
+
+            </div>
+
+        </div>
+
+        <div class="section">
+            <h2>Comentarios Generales</h2>
+
+            <textarea id="comentarios"
+                      name="Comentarios"
+                      rows="5"></textarea>
+        </div>
+
+        <input type="hidden"
+               id="productosOcultos"
+               name="Productos">
+
+        <div class="section">
+
+            <label class="checkbox-label">
+
+                <input type="checkbox"
+                       id="aceptoContacto">
+
+                He leído y acepto que IMPSA® utilice mis datos de contacto exclusivamente para elaborar, enviar y dar seguimiento a la presente solicitud de cotización.
+
+            </label>
+
+            <div class="aviso">
+                Sus datos serán utilizados únicamente para atender esta solicitud y no serán compartidos con terceros.
+            </div>
+
+        </div>
+
+        <div class="actions">
+
+            <button type="submit" class="btn">
+                ENVIAR SOLICITUD
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
+
+<script>
+
+function agregarProducto(){
+
+    const tbody =
+    document.querySelector("#tablaProductos tbody");
+
+    const fila =
+    document.createElement("tr");
+
+    fila.innerHTML = `
+        <td>
+            <input type="text" class="codigo" required>
+        </td>
+
+        <td>
+            <input type="number" class="cantidad" min="1" required>
+        </td>
+
+        <td>
+            <input type="text" class="comentario">
+        </td>
+
+        <td>
+            <button type="button"
+                    class="btn btn-danger"
+                    onclick="eliminarFila(this)">
+                X
+            </button>
+        </td>
+    `;
+
+    tbody.appendChild(fila);
+}
+
+function eliminarFila(btn){
+
+    const filas =
+    document.querySelectorAll("#tablaProductos tbody tr");
+
+    if(filas.length > 1){
+        btn.closest("tr").remove();
+    }
+
+}
+
+document.getElementById("cotizacionForm")
+.addEventListener("submit", function(e){
+
+    if(!document.getElementById("aceptoContacto").checked){
+
+        e.preventDefault();
+
+        alert(
+        "Debe aceptar ser contactado para recibir la cotización."
+        );
+
+        return;
+    }
+
+    let productos = "";
+
+    document.querySelectorAll(
+    "#tablaProductos tbody tr"
+    ).forEach((fila,index)=>{
+
+        productos +=
+`PRODUCTO ${index+1}
+Código: ${fila.querySelector(".codigo").value}
+Cantidad: ${fila.querySelector(".cantidad").value}
+Comentario: ${fila.querySelector(".comentario").value}
+
+`;
+
+    });
+
+    document.getElementById("productosOcultos")
+            .value = productos;
+
+});
+
+</script>
+
+</body>
+</html>
